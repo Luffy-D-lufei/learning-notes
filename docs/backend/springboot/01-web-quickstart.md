@@ -108,7 +108,7 @@ public class SpringbootWebQuickstartApplication {
 能启动，是下面三样东西一起配合：
 
 1. **起步依赖**：`spring-boot-starter-webmvc` 把 Spring MVC 和 Tomcat 一起带进来。
-2. **自动配置**：启动类上的 `@SpringBootApplication` 让 Spring Boot 看到你引入了 Web 依赖，就自动把 Spring MVC 和 Tomcat 配好，不用自己写一堆配置。
+2. **自动配置**：启动类上的 `@SpringBootApplication` 让 Spring Boot 看到你引入了 Web 依赖，就自动把 Spring MVC 和 Tomcat 配好，不用自己写一堆配置。（为什么一个注解就能配好，下面第 2 节展开讲）
 3. **启动按钮**：`main` 方法里的 `SpringApplication.run(...)` 真正把项目跑起来。
 
 <img src="/images/springboot-web-dependency-tree.png" alt="Maven 依赖树：spring-boot-starter-webmvc 带出了 Tomcat 依赖" width="840" height="645" />
@@ -123,7 +123,62 @@ Tomcat 启动后会监听 8080 端口，我们的 `HelloController` 就跑在它
 
 ---
 
-## 2. Maven 的父工程是干嘛的？
+## 2. 自动配置：为啥一个注解就配好了？
+
+> 一句话记：自动配置 = 官方提前写好的配置类 + 一份登记名单 + 条件注解当筛子；`@SpringBootApplication` 只负责在启动时把名单翻出来。
+
+注解本身没配任何东西，它只是进门按的那个按钮。按下去之后，Spring 启动时会干四件事：
+
+1. 找到一份提前写好的名单（每个 jar 包里自带）。
+2. 按条件筛：有对应 jar 的、你自己没定义过的，才留下。
+3. 留下的配置类被当成普通 `@Configuration` 解析。
+4. 里面 `@Bean` 方法创建的对象放进容器——这就是「自动配好了」。
+
+把整套流程想成进一家自助餐厅：
+
+- **你付的钱** = 引入的 starter 依赖（比如 `spring-boot-starter-web`），只决定后厨有哪些食材。
+- **进门按的按钮** = `@SpringBootApplication`，默认给你开一桌套餐。
+- **服务员** = `AutoConfigurationImportSelector`，听见按钮响，去拿菜谱总单。
+- **菜谱总单** = jar 包里的登记名单，一行一个配置类名，全是 Spring 官方提前写好的。
+- **后厨条件** = 每道菜写着「食材齐才做」「客人自己没点过才送」。
+- **端上桌的菜** = 配置类里的 `@Bean`，真正创建出来的对象（`DataSource`、`ObjectMapper`……）。
+
+> 菜不是按钮变出来的，是总单上早就写好的。
+
+### 2.1 餐厅和 Spring 对照表
+
+| 餐厅里的东西 | Spring 里对应的东西 | 干什么 |
+| --- | --- | --- |
+| 进门按的按钮 | `@SpringBootApplication` 里的 `@EnableAutoConfiguration` | 只是开关，启动时触发「去看总单」 |
+| 菜谱总单 | jar 包里的 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` | 一行一个配置类名，每个 jar 自带自己的 |
+| 后厨的筛选条件 | `@ConditionalOnClass`（有没有这个 jar）、`@ConditionalOnMissingBean`（你自己没定义过才配） | 不满足就跳过这道菜 |
+| 端上桌的菜 | 配置类里的 `@Bean` | 真正创建出来的对象：`DataSource`、`ObjectMapper`… |
+
+### 2.2 调用链：从注解到 Bean
+
+`@SpringBootApplication` → `@EnableAutoConfiguration` → `@Import(AutoConfigurationImportSelector)` → 读 imports 名单 → 条件注解筛 → 筛中的配置类被解析、`@Bean` 进容器
+
+补充：`@SpringBootApplication` = `@SpringBootConfiguration` + `@ComponentScan` + `@EnableAutoConfiguration`，自动配置那块来自 `@EnableAutoConfiguration`。
+
+### 2.3 眼见为实：名单长什么样
+
+打开本地 Maven 仓库里的 `spring-boot-autoconfigure-2.7.6.jar`，里面的 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` 一共 144 行，一行一个类名，开头几行是：
+
+```text
+org.springframework.boot.autoconfigure.admin.SpringApplicationAdminJmxAutoConfiguration
+org.springframework.boot.autoconfigure.aop.AopAutoConfiguration
+org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
+org.springframework.boot.autoconfigure.batch.BatchAutoConfiguration
+org.springframework.boot.autoconfigure.cache.CacheAutoConfiguration
+```
+
+所以「自动」不是魔法：就是 144 个官方的 `@Configuration` 类提前写好，启动时按条件筛一遍，留下的注册 Bean。
+
+> 版本差异：老版本（2.6 及以前）这份名单藏在 `META-INF/spring.factories` 的 `EnableAutoConfiguration=` 下面，名字变了，道理一样。
+
+---
+
+## 3. Maven 的父工程是干嘛的？
 
 ```xml
 <parent>
@@ -144,7 +199,7 @@ Tomcat 启动后会监听 8080 端口，我们的 `HelloController` 就跑在它
 
 ---
 
-## 3. `<scope>test</scope>` 是什么意思？
+## 4. `<scope>test</scope>` 是什么意思？
 
 ```xml
 <dependencies>
@@ -170,15 +225,18 @@ Tomcat 启动后会监听 8080 端口，我们的 `HelloController` 就跑在它
 
 ---
 
-## 4. 三个外号，帮你记
+## 5. 六个外号，帮你记
 
 - **parent** = 项目总管家：管版本、管配置。
 - **starter** = 套餐包：勾一个，常用依赖一起到位。
 - **scope=test** = 考试专用工具：只在测试时能用，不进最终成品。
+- **`@SpringBootApplication`** = 按钮：启动时触发「看总单」。
+- **imports 名单** = 菜谱总单：一行一个官方配置类名。
+- **`@ConditionalOnClass` / `@ConditionalOnMissingBean`** = 后厨条件：食材齐才做、客人没点过才送。
 
 ---
 
-## 5. 自测清单
+## 6. 自测清单
 
 - ☐ 不看笔记，说出 Spring Boot 是什么。
 - ☐ 说出新建 Web 项目要勾哪个依赖。
@@ -188,6 +246,8 @@ Tomcat 启动后会监听 8080 端口，我们的 `HelloController` 就跑在它
 - ☐ 说出 `<scope>test</scope>` 是什么意思。
 - ☐ 解释 `http://localhost:8080/hello?name=jiang` 里每一部分。
 - ☐ 说出为什么一个 `main` 方法就能启动 Web 应用。
+- ☐ 解释「为什么一个注解就能自动配好一堆东西」：读名单 → 按条件筛 → 注册 Bean。
+- ☐ 说出登记名单在 jar 包的什么位置，`@ConditionalOnClass` 和 `@ConditionalOnMissingBean` 各管什么。
 - ☐ 如果启动时报 8080 端口被占用，知道怎么处理。
 
 ---
