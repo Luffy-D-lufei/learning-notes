@@ -15,7 +15,8 @@
     "predocs:build": "node scripts/gen-sidebar.mjs",
     "docs:build": "vuepress build docs",
     "predocs:preview": "node scripts/gen-sidebar.mjs",
-    "docs:preview": "node scripts/preview.mjs"
+    "docs:preview": "node scripts/preview.mjs",
+    "push": "node scripts/push.mjs"
   },
   "devDependencies": {
     "@vuepress/bundler-vite": "2.0.0-rc.28",

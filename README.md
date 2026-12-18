@@ -133,6 +133,20 @@ VuePress 会把 `docs/public/` 里的文件按原路径复制到站点根目录�
 - `docs/.vuepress/sidebar.json`：由 `scripts/gen-sidebar.mjs` 自动生成。
 - `docs/.vuepress/.cache/`、`.temp/`、`dist/`：VuePress 的缓存与构建产物。
 
+## 改完后推送到 GitHub
+
+在项目根目录运行：
+
+```powershell
+npm run push
+```
+
+脚本会先执行 `npm run docs:build` 检查站点能否构建，然后把当前改动提交并推送到 `main`，GitHub Actions 随后会自动构建并部署。Windows 上也可以直接双击项目根目录的 `push.cmd`。
+
+- 自定义提交说明：`npm run push -- "更新 Java 集合笔记"`
+- 跳过本地构建检查：`npm run push -- --skip-build`
+- 只看脚本会做什么，不实际提交或推送：`npm run push -- --dry-run`
+
 ## 目录结构
 
 ```text
