@@ -67,6 +67,7 @@ docs/
 - 或者直接运行 `npm run docs:build`（同样会先扫描）。
 - 不需要改 `config.ts`，也不要手改 `docs/.vuepress/sidebar.json`（它是生成文件）。
 - 侧边栏会自动显示为 `后端 → Java → 泛型` 这样的层级，不会把文章平铺在“后端”下面。
+- 想快一点的话，可以直接复制 [templates/note-template.md](templates/note-template.md) 作为新文章的起点，改好标题和 `order`。
 
 文章标题按以下优先级取：`frontmatter.title` → 正文第一个 `# 一级标题` → 文件名。可用 `order` 控制同级排序（数字越小越靠前，`README.md` 永远在分区第一项）：
 
@@ -168,7 +169,7 @@ npm run push
 │  │  └─ css/layout.md
 │  ├─ backend/
 │  │  ├─ README.md
-│  │  ├─ java/{interface.md, reflection.md}
+│  │  ├─ java/{interface.md, reflection.md, collections/01-architecture.md}
 │  │  ├─ spring/{ioc.md, aop.md}
 │  │  └─ springboot/{api-design.md, auto-configuration.md, startup.md}
 │  ├─ agent/
@@ -177,10 +178,14 @@ npm run push
 │  └─ README.md                 # 站点首页
 ├─ scripts/
 │  ├─ gen-sidebar.mjs           # 扫描 docs 生成 sidebar.json 与分区导航数据
-│  └─ preview.mjs               # 零依赖预览 docs/.vuepress/dist
-├─ .github/workflows/deploy.yml # 以后部署 GitHub Pages 用（本阶段未执行）
+│  ├─ preview.mjs               # 零依赖预览 docs/.vuepress/dist
+│  └─ push.mjs                  # 一键构建、提交并推送到 GitHub
+├─ templates/
+│  └─ note-template.md          # 新笔记模板
+├─ .github/workflows/deploy.yml # GitHub Actions：推送后自动构建并部署 GitHub Pages
 ├─ .nvmrc                       # 20.19.5
 ├─ package.json
+├─ push.cmd                     # Windows 双击推送入口
 └─ README.md
 ```
 

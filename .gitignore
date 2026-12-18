@@ -1,4 +1,5 @@
 node_modules/
+.idea/
 
 # 根目录 VuePress 站点（本项目）
 docs/.vuepress/.cache/
