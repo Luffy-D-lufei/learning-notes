@@ -17,6 +17,7 @@ order: 1
 
 ### Spring Boot
 
+- [Spring Boot Web 入门程序](/backend/springboot/01-web-quickstart.html)
 - [Spring Boot 笔记模板](/backend/springboot/note-template.html)
 
 ## 记录原则

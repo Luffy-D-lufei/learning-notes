@@ -9,7 +9,7 @@ order: 99
 
 <!--
 使用说明（用完可以删掉这段注释）：
-1. 复制这个文件到同一个目录 docs/backend/springboot/，再改文件名，例如 01-overview.md。
+1. 复制这个文件到同一个目录 docs/backend/springboot/，再改文件名，例如 02-xxx.md。
 2. 把 title（上面的 frontmatter 和下面的一级标题）改成自己的标题，order 改成排序号（数字越小越靠前）。
 3. 不需要的小节整段删掉；所有的 …… 都换成自己的话。
 4. 有图就放到 docs/public/images/，再把图片路径改成 /images/文件名；没有图就删掉「一张图」这一节。
