@@ -65,5 +65,4 @@ NoteFilter published = note -> note.isPublished();
 ## 延伸阅读
 
 - [Java 反射](/backend/java/reflection.html)：运行时如何读取接口与实现类的信息。
-- [Spring IoC 与依赖注入](/backend/spring/ioc.html)：接口如何成为可替换的协作契约。
 - 返回 [后端笔记](/backend/)。

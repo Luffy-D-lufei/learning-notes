@@ -55,5 +55,4 @@ Object repository = field.get(instance);
 ## 延伸阅读
 
 - [Java 接口](/backend/java/interface.html)：反射经常被用来发现和实现接口。
-- [Spring IoC 与依赖注入](/backend/spring/ioc.html)：反射在容器中的典型应用。
 - 返回 [后端笔记](/backend/)。

@@ -15,14 +15,9 @@ order: 1
 - [Java 反射](/backend/java/reflection.html)
 - [Java 集合 01 · 体系结构总图](/backend/java/collections/01-architecture.html)
 
-### Spring
-
-- [Spring IoC 与依赖注入](/backend/spring/ioc.html)
-- [Spring AOP](/backend/spring/aop.html)
-
 ### Spring Boot
 
-笔记整理中。
+- [Spring Boot 笔记模板](/backend/springboot/note-template.html)
 
 ## 记录原则
 
