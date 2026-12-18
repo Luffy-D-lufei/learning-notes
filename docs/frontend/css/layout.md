@@ -81,6 +81,5 @@ Flex 和 Grid 不是替代关系。判断内容应该沿一条轴排列，还是
 ## 继续阅读
 
 - 回到 [前端笔记总览](/frontend/)。
-- 看看接口层如何组织返回数据：[后端接口设计笔记](/backend/springboot/api-design.html)。
 - 阅读 [Agent 工具调用基础](/agent/tool-calling/overview.html)，了解工具描述为什么也需要清晰的结构。
 - 直接跳到本页的 [常见场景对照](#常见场景对照)。

@@ -22,9 +22,7 @@ order: 1
 
 ### Spring Boot
 
-- [REST API 设计：从资源到错误响应](/backend/springboot/api-design.html)
-- [Spring Boot 自动配置](/backend/springboot/auto-configuration.html)
-- [Spring Boot 启动流程](/backend/springboot/startup.html)
+笔记整理中。
 
 ## 记录原则
 

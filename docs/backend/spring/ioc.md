@@ -69,6 +69,5 @@ Spring 4.3 之后，单构造器不需要再写 `@Autowired`。构造器注入�
 ## 延伸阅读
 
 - [Spring AOP](/backend/spring/aop.html)：容器如何为 Bean 织入横切逻辑。
-- [Spring Boot 自动配置](/backend/springboot/auto-configuration.html)：这些 Bean 是谁、按什么条件注册的。
 - [Java 接口](/backend/java/interface.html)：依赖注入背后的契约思想。
 - 返回 [后端笔记](/backend/)。

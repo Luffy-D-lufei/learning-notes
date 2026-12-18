@@ -52,6 +52,5 @@ public class AuditAspect {
 ## 延伸阅读
 
 - [Spring IoC 与依赖注入](/backend/spring/ioc.html)：代理对象同样由容器管理。
-- [Spring Boot 自动配置](/backend/springboot/auto-configuration.html)：事务、缓存等切面是如何被自动装配的。
 - [Java 反射](/backend/java/reflection.html)：代理与调用分发的底层能力之一。
 - 返回 [后端笔记](/backend/)。

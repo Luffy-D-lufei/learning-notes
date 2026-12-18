@@ -21,5 +21,4 @@ order: 1
 
 ## 继续阅读
 
-- [后端 REST API 设计](/backend/springboot/api-design.html)：对照接口边界，理解前端拿到的数据是怎样被组织出来的。
 - [Agent 工具调用：最小闭环](/agent/tool-calling/overview.html)：看看模型如何借助工具完成一次真实任务。

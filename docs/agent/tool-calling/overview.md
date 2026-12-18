@@ -94,6 +94,5 @@ throw new Error('超过最大步数，停止执行并交由人工处理')
 ## 继续阅读
 
 - 回到 [Agent 开发总览](/agent/)。
-- 工具契约的通用原则：[REST API 设计：从资源到错误响应](/backend/springboot/api-design.html)。
 - 前端基础：[CSS 布局：Flex 与 Grid](/frontend/css/layout.html)。
 - 直接查看本页的 [常见失败模式](#常见失败模式)。

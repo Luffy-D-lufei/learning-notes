@@ -21,5 +21,4 @@ Agent 笔记关注“让模型做成事”的工程问题：如何描述工具�
 
 ## 继续阅读
 
-- [后端 REST API 设计](/backend/springboot/api-design.html)：工具描述与接口契约有很多相通之处。
 - [前端 CSS 布局：Flex 与 Grid](/frontend/css/layout.html)：前端基础决定了 Agent 产物能否稳定落地。

@@ -171,7 +171,7 @@ npm run push
 │  │  ├─ README.md
 │  │  ├─ java/{interface.md, reflection.md, collections/01-architecture.md}
 │  │  ├─ spring/{ioc.md, aop.md}
-│  │  └─ springboot/{api-design.md, auto-configuration.md, startup.md}
+│  │  └─ springboot/.template/note-template.md
 │  ├─ agent/
 │  │  ├─ README.md
 │  │  └─ tool-calling/overview.md
