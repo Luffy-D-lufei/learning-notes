@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 工具调用的最小闭环</title>
+  <desc id="desc">用户目标交给模型决策，模型调用工具并得到观察结果，结果回填给模型后继续决策，直到输出最终回答。</desc>
+  <rect width="960" height="400" rx="20" fill="#f8fafc"/>
+  <g font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <text x="40" y="58" font-size="22" font-weight="700" fill="#0f172a">工具调用的最小闭环</text>
+    <text x="40" y="86" font-size="15" fill="#64748b">模型负责决策，工具负责执行；观察结果回到上下文，循环才会继续。</text>
+
+    <!-- loop arrow from observation back to decision -->
+    <path d="M664 238v34c0 22-18 40-40 40H372c-22 0-40-18-40-40v-30" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 7"/>
+    <path d="M324 250l8-14 8 14z" fill="#0f766e"/>
+    <text x="478" y="300" text-anchor="middle" font-size="14" fill="#0f766e">观察结果回填上下文，进入下一轮决策</text>
+
+    <!-- forward connectors -->
+    <g stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M188 164h26"/>
+      <path d="M380 164h26"/>
+      <path d="M568 164h26"/>
+      <path d="M756 164h26"/>
+    </g>
+    <g fill="#64748b">
+      <path d="M210 156l12 8-12 8z"/>
+      <path d="M402 156l12 8-12 8z"/>
+      <path d="M590 156l12 8-12 8z"/>
+      <path d="M778 156l12 8-12 8z"/>
+    </g>
+
+    <!-- nodes -->
+    <g>
+      <rect x="40" y="118" width="148" height="92" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="114" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">用户目标</text>
+      <text x="114" y="184" text-anchor="middle" font-size="13" fill="#64748b">问题 + 约束</text>
+
+      <rect x="214" y="118" width="166" height="92" rx="14" fill="#0f172a"/>
+      <text x="297" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">模型决策</text>
+      <text x="297" y="177" text-anchor="middle" font-size="13" fill="#cbd5e1">直接回答？调用工具？</text>
+      <text x="297" y="196" text-anchor="middle" font-size="12" fill="#94a3b8">读取上下文与工具描述</text>
+
+      <rect x="406" y="118" width="162" height="92" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="487" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">执行工具</text>
+      <text x="487" y="177" text-anchor="middle" font-size="13" fill="#64748b">检索 · 计算 · 调用 API</text>
+      <text x="487" y="196" text-anchor="middle" font-size="12" fill="#64748b">校验参数与权限</text>
+
+      <rect x="594" y="118" width="162" height="92" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="675" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">观察结果</text>
+      <text x="675" y="177" text-anchor="middle" font-size="13" fill="#64748b">成功数据 / 错误信息</text>
+      <text x="675" y="196" text-anchor="middle" font-size="12" fill="#64748b">截断、摘要、标注来源</text>
+
+      <rect x="782" y="118" width="138" height="92" rx="14" fill="#ccfbf1"/>
+      <text x="851" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">最终回答</text>
+      <text x="851" y="184" text-anchor="middle" font-size="13" fill="#0f766e">停止条件达成</text>
+    </g>
+    <g>
+      <rect x="40" y="352" width="6" height="6" rx="3" fill="#0f766e"/>
+      <text x="56" y="360" font-size="13" fill="#64748b">关键：为循环设置最大步数、超时与可观测日志，避免 Agent 在错误结果上无限重试。</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Flex 与 Grid 布局对比</title>
+  <desc id="desc">左侧展示 Flex 的一维横向排列，右侧展示 Grid 的二维网格对齐。</desc>
+  <rect width="960" height="420" rx="20" fill="#f8fafc"/>
+  <g font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <!-- Flex panel -->
+    <rect x="32" y="32" width="432" height="356" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="60" y="62" width="34" height="34" rx="9" fill="#ccfbf1"/>
+    <path d="M69 74h16M69 84h16" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+    <text x="108" y="86" font-size="24" font-weight="700" fill="#0f172a">Flex · 一维排列</text>
+    <text x="60" y="128" font-size="15" fill="#64748b">沿一条主轴分配空间，适合工具栏、表单行与导航。</text>
+    <rect x="60" y="156" width="376" height="96" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 6"/>
+    <rect x="74" y="174" width="88" height="60" rx="10" fill="#0f766e"/>
+    <rect x="176" y="174" width="88" height="60" rx="10" fill="#14b8a6"/>
+    <rect x="278" y="174" width="88" height="60" rx="10" fill="#5eead4"/>
+    <rect x="394" y="174" width="28" height="60" rx="8" fill="#e2e8f0"/>
+    <text x="60" y="300" font-size="14" font-weight="600" fill="#334155">display: flex</text>
+    <text x="60" y="328" font-size="14" fill="#64748b">justify-content / align-items / gap</text>
+    <rect x="60" y="348" width="64" height="6" rx="3" fill="#0f766e"/>
+
+    <!-- Grid panel -->
+    <rect x="496" y="32" width="432" height="356" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="524" y="62" width="34" height="34" rx="9" fill="#ccfbf1"/>
+    <path d="M533 70h16M533 79h16M533 88h16M541 66v26" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+    <text x="572" y="86" font-size="24" font-weight="700" fill="#0f172a">Grid · 二维对齐</text>
+    <text x="524" y="128" font-size="15" fill="#64748b">同时控制行与列，适合卡片列表、图集与整页骨架。</text>
+    <rect x="524" y="156" width="376" height="180" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 6"/>
+    <g fill="#0f766e">
+      <rect x="540" y="172" width="106" height="70" rx="10"/>
+      <rect x="658" y="172" width="106" height="70" rx="10"/>
+      <rect x="776" y="172" width="106" height="70" rx="10"/>
+    </g>
+    <g fill="#99f6e4">
+      <rect x="540" y="254" width="106" height="66" rx="10"/>
+      <rect x="658" y="254" width="106" height="66" rx="10"/>
+      <rect x="776" y="254" width="106" height="66" rx="10"/>
+    </g>
+    <text x="524" y="366" font-size="14" font-weight="600" fill="#334155">display: grid</text>
+    <text x="680" y="366" font-size="14" fill="#64748b">repeat() / minmax() / gap</text>
+  </g>
+</svg>

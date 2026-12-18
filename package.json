@@ -1,0 +1,31 @@
+{
+  "name": "learning-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "前端、后端与 Agent 开发学习笔记（VuePress 2）",
+  "packageManager": "npm@10.8.2",
+  "engines": {
+    "node": "^20.19.0"
+  },
+  "scripts": {
+    "gen:sidebar": "node scripts/gen-sidebar.mjs",
+    "predocs:dev": "node scripts/gen-sidebar.mjs",
+    "docs:dev": "vuepress dev docs --host 127.0.0.1 --port 8080",
+    "predocs:build": "node scripts/gen-sidebar.mjs",
+    "docs:build": "vuepress build docs",
+    "predocs:preview": "node scripts/gen-sidebar.mjs",
+    "docs:preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "@vuepress/bundler-vite": "2.0.0-rc.28",
+    "@vuepress/plugin-search": "2.0.0-rc.128",
+    "@vuepress/plugin-toc": "2.0.0-rc.128",
+    "@vuepress/theme-default": "2.0.0-rc.128",
+    "sass": "1.98.0",
+    "vuepress": "2.0.0-rc.28"
+  },
+  "overrides": {
+    "vue-router": "5.0.4"
+  }
+}
