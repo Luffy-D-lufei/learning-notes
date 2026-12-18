@@ -4,9 +4,9 @@
  *
  * 用法：
  *   npm run push                       构建检查后提交并推送
- *   npm run push -- "更新 Java 集合笔记"  自定义提交说明
- *   npm run push -- --skip-build       跳过本地构建检查
- *   npm run push -- --dry-run          只查看将要执行的操作
+ *   node scripts/push.mjs "提交说明"     自定义提交说明
+ *   node scripts/push.mjs --skip-build 跳过本地构建检查
+ *   node scripts/push.mjs --dry-run    只查看将要执行的操作
  */
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -37,10 +37,10 @@ const message = argv.filter((arg) => !knownFlags.has(arg)).join(' ').trim() || d
 function printHelp() {
   console.log(`用法：
   npm run push                        构建检查通过后，提交所有改动并推送到 main
-  npm run push -- "提交说明"            自定义提交说明
-  npm run push -- --skip-build        跳过本地构建检查
-  npm run push -- --dry-run           只看会执行哪些操作，不实际提交或推送
-  npm run push -- --help              显示这段帮助
+  node scripts/push.mjs "提交说明"       自定义提交说明
+  node scripts/push.mjs --skip-build     跳过本地构建检查
+  node scripts/push.mjs --dry-run        只看会执行哪些操作，不实际提交或推送
+  node scripts/push.mjs --help           显示这段帮助
 
 Windows 上也可以直接双击项目根目录的 push.cmd。`)
 }

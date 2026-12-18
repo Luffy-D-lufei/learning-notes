@@ -143,9 +143,11 @@ npm run push
 
 脚本会先执行 `npm run docs:build` 检查站点能否构建，然后把当前改动提交并推送到 `main`，GitHub Actions 随后会自动构建并部署。Windows 上也可以直接双击项目根目录的 `push.cmd`。
 
-- 自定义提交说明：`npm run push -- "更新 Java 集合笔记"`
-- 跳过本地构建检查：`npm run push -- --skip-build`
-- 只看脚本会做什么，不实际提交或推送：`npm run push -- --dry-run`
+- 自定义提交说明：`node scripts/push.mjs "更新 Java 集合笔记"`
+- 跳过本地构建检查：`node scripts/push.mjs --skip-build`
+- 只看脚本会做什么，不实际提交或推送：`node scripts/push.mjs --dry-run`
+
+> 在 PowerShell 里用 `npm run push -- --dry-run` 时，`--` 后面的参数可能被 npm 自己处理；带参数时请直接用上面的 `node scripts/push.mjs ...` 写法。
 
 ## 目录结构
 
