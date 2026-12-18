@@ -29,6 +29,8 @@ order: 1
 
 <img src="/images/springboot-web-create.png" alt="在 IDEA 中新建 Spring Boot 模块" width="960" height="872" />
 
+> 如果新建项目时官方的脚手架 `start.spring.io` 连不上，可以在 New Module 的 Server URL 里换成阿里云的：<https://start.aliyun.com>。
+
 ### 1.2 勾选 Spring Web
 
 在依赖里勾选 **Spring Web**。它会把做 Web 接口需要的依赖一起带进来，也会带来自动配置。
@@ -99,6 +101,26 @@ public class SpringbootWebQuickstartApplication {
 - `/hello`：Controller 里配的路径
 - `?name=jiang`：传给 `hello` 方法的参数
 
+### 1.6 为什么一个 main 方法就能启动 Web 应用？
+
+真正负责启动 Web 的是 `spring-boot-starter-webmvc`；另一个 `spring-boot-starter-webmvc-test` 只在测试时用，不参与启动。
+
+能启动，是下面三样东西一起配合：
+
+1. **起步依赖**：`spring-boot-starter-webmvc` 把 Spring MVC 和 Tomcat 一起带进来。
+2. **自动配置**：启动类上的 `@SpringBootApplication` 让 Spring Boot 看到你引入了 Web 依赖，就自动把 Spring MVC 和 Tomcat 配好，不用自己写一堆配置。
+3. **启动按钮**：`main` 方法里的 `SpringApplication.run(...)` 真正把项目跑起来。
+
+<img src="/images/springboot-web-dependency-tree.png" alt="Maven 依赖树：spring-boot-starter-webmvc 带出了 Tomcat 依赖" width="840" height="645" />
+
+看图：`spring-boot-starter-webmvc` 下面有 `spring-boot-starter-tomcat`、`tomcat-embed...`，所以不用自己装 Tomcat；下面那个标了 `test` 的依赖只在测试时用。
+
+Tomcat 启动后会监听 8080 端口，我们的 `HelloController` 就跑在它里面；浏览器访问 `localhost:8080/hello?name=jiang`，就是访问这个服务器。
+
+> 一句话记：**starter 把 Tomcat 带进来，`@SpringBootApplication` 自动配好，`main` 一按就启动。**
+
+> 如果启动时报 `Port 8080 was already in use`：说明 8080 被别的程序占用了。先关掉那个程序；或者在 `src/main/resources/application.properties` 里加一行 `server.port=8081`，再访问 `localhost:8081`。
+
 ---
 
 ## 2. Maven 的父工程是干嘛的？
@@ -165,6 +187,8 @@ public class SpringbootWebQuickstartApplication {
 - ☐ 说出 Maven 父工程的两个作用。
 - ☐ 说出 `<scope>test</scope>` 是什么意思。
 - ☐ 解释 `http://localhost:8080/hello?name=jiang` 里每一部分。
+- ☐ 说出为什么一个 `main` 方法就能启动 Web 应用。
+- ☐ 如果启动时报 8080 端口被占用，知道怎么处理。
 
 ---
 
