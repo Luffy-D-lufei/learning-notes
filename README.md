@@ -170,7 +170,7 @@ npm run push
 │  ├─ backend/
 │  │  ├─ README.md
 │  │  ├─ java/{01-interface.md, 02-reflection.md, collections/01-architecture.md}
-│  │  └─ springboot/{01-web-quickstart.md, 02-http.md, 03-architecture.md, 99-note-template.md}
+│  │  └─ springboot/{01-web-quickstart.md, 02-http.md, 03-architecture.md, 04-configuration.md, 05-bean-management.md}
 │  ├─ agent/
 │  │  ├─ README.md
 │  │  └─ tool-calling/01-overview.md
