@@ -54,11 +54,11 @@ docs/
 └─ backend/
    ├─ README.md
    ├─ java/
-   │  ├─ interface.md
-   │  ├─ reflection.md
-   │  └─ generics.md      ← 新建
-   └─ spring/
-      └─ ioc.md
+   │  ├─ 01-interface.md
+   │  ├─ 02-reflection.md
+   │  └─ 03-generics.md      ← 新建
+   └─ springboot/
+      └─ 01-web-quickstart.md
 ```
 
 然后：
@@ -166,14 +166,14 @@ npm run push
 │  │  └─ images/                # 文章图片（绝对路径 /images/xxx 引用）
 │  ├─ frontend/
 │  │  ├─ README.md
-│  │  └─ css/layout.md
+│  │  └─ css/01-layout.md
 │  ├─ backend/
 │  │  ├─ README.md
-│  │  ├─ java/{interface.md, reflection.md, collections/01-architecture.md}
-│  │  └─ springboot/{01-web-quickstart.md, note-template.md}
+│  │  ├─ java/{01-interface.md, 02-reflection.md, collections/01-architecture.md}
+│  │  └─ springboot/{01-web-quickstart.md, 02-http.md, 03-architecture.md, 99-note-template.md}
 │  ├─ agent/
 │  │  ├─ README.md
-│  │  └─ tool-calling/overview.md
+│  │  └─ tool-calling/01-overview.md
 │  └─ README.md                 # 站点首页
 ├─ scripts/
 │  ├─ gen-sidebar.mjs           # 扫描 docs 生成 sidebar.json 与分区导航数据
